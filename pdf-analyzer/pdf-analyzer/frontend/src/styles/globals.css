@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #1a5ce8;
+  --brand-dark: #0f38a0;
+  --surface: #f8f9fc;
+  --border: #e2e6f0;
+}
+
+body {
+  background: var(--surface);
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-700 text-white font-medium px-4 py-2 rounded-lg
+           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed
+           flex items-center gap-2;
+  }
+  .btn-secondary {
+    @apply bg-white border border-border hover:bg-gray-50 text-gray-700 font-medium px-4 py-2
+           rounded-lg transition-colors duration-150 flex items-center gap-2;
+  }
+  .card {
+    @apply bg-white border border-border rounded-xl shadow-sm;
+  }
+}
+
+/* Editable table cells */
+.editable-cell {
+  @apply w-full bg-transparent outline-none focus:bg-blue-50 rounded px-1;
+  min-width: 60px;
+}
+
+/* Status badge colors */
+.status-ok { @apply bg-green-100 text-green-800; }
+.status-ocr { @apply bg-yellow-100 text-yellow-800; }
+.status-notfound { @apply bg-red-100 text-red-800; }
+.status-nozeichnung { @apply bg-orange-100 text-orange-800; }
+.status-ambiguous { @apply bg-purple-100 text-purple-800; }
+
+/* Scrollable table container */
+.table-container {
+  @apply overflow-auto rounded-xl border border-border;
+  max-height: calc(100vh - 320px);
+}
+
+table { border-collapse: collapse; width: 100%; }
+thead { @apply bg-brand-800 text-white sticky top-0 z-10; }
+thead th { @apply px-3 py-3 text-left text-xs font-semibold tracking-wide whitespace-nowrap; }
+tbody tr { @apply border-b border-border hover:bg-blue-50/40 transition-colors; }
+tbody td { @apply px-3 py-2 text-sm; }
